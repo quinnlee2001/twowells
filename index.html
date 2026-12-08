@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 우물은 안 팝니다 | 도스 포소스 전령</title>
+<meta name="description" content="철길이 닿는 국경 마을, 마르지 않는 우물은 당신 것 하나뿐. 철도회사와 큰 목장, 마을의 다섯 공동체 사이에서 우물을 지키는 서부극.">
+<meta property="og:title" content="이 우물은 안 팝니다">
+<meta property="og:description" content="철길이 닿는 국경 마을, 마르지 않는 우물은 당신 것 하나뿐.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ecdfc3; --paper2:#d9c7a1; --sheet:#faf3e2; --ink:#2b241f; --soft:#6a5b4b; --rule:#4a3c30;
+  --rust:#a2472a; --rust2:#e7a27e; --sky:#6c8fa6; --sky2:#c4d8e2; --gold:#b0832c; --gold2:#e8c877;
+  --iron:#66666f; --ranch:#8e3d2c; --slate:#4f6690; --clay:#b9643a; --sage:#5f7f55; --dawn:#b4862b; --teal:#2f7470; --brown:#80603f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Gowun Batang",serif;font-size:17px;line-height:1.9;word-break:keep-all;overflow-wrap:break-word;
+  background-image:radial-gradient(rgba(74,60,48,.07) 1px,transparent 1px);background-size:7px 7px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2,h3,h4{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+body.gated{overflow:hidden}
+
+header{position:relative;text-align:center;padding:3.6rem 1rem 0;overflow:hidden}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--ink);background:rgba(250,243,226,.6)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--sheet);background:var(--rust)}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--rust)}
+.mast{margin:1.2rem auto 0;max-width:40rem;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);padding:.3rem 0 .35rem;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-family:"Nanum Gothic Coding",monospace;font-size:.8rem;color:var(--soft)}
+.mast b{font-family:"Nanum Myeongjo",serif;font-size:1.05rem;color:var(--ink);letter-spacing:.08em}
+.extra{display:inline-block;margin:1.1rem 0 1rem;padding:.05rem .9rem;background:var(--rust);color:var(--sheet);font-family:"Black Han Sans",sans-serif;font-size:1.05rem;letter-spacing:.3em;text-indent:.3em;transform:rotate(-1.5deg)}
+h1{margin:0;line-height:1.2;font-size:clamp(2.2rem,7vw,3.8rem)}
+h1 .t1{display:block;font-size:.6em;color:var(--soft)}
+.one{margin:1.2rem auto 0;font-size:1.25rem;font-weight:700}
+.greet{margin:.6rem auto 0;max-width:33em;color:var(--soft);font-size:1rem}
+.ad{display:inline-block;margin:1rem auto 0;padding:.45rem 1.1rem;background:var(--sheet);border:2px dashed var(--rule);font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:.95rem}
+.ad small{display:block;font-family:"Nanum Gothic Coding",monospace;font-weight:400;font-size:.7rem;letter-spacing:.15em;color:var(--soft)}
+.truth{margin:1.2rem auto 0;max-width:36em;padding:.6rem 1rem;border:1px solid var(--rule);background:var(--sheet);font-size:.93rem;line-height:1.7}
+.stats{list-style:none;margin:1.5rem auto 0;padding:0;max-width:34rem;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--rule);background:var(--sheet)}
+.stats li{padding:.55rem .3rem;border-left:1px solid var(--rule);font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.25}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-size:2rem}
+.stats li:nth-child(1) b{color:var(--rust)}.stats li:nth-child(2) b{color:var(--sage)}.stats li:nth-child(3) b{color:var(--sky)}.stats li:nth-child(4) b{color:var(--gold)}
+.stats span{font-size:.92rem}
+/* 도스 포소스의 단면(그림이 들어오기 전 자리): 메사, 풍차와 우물, 다가오는 선로 */
+.land{position:relative;height:clamp(130px,25vw,230px);margin:2.2rem -1rem 0;background:linear-gradient(180deg,#c9dbe3 0,#f2dcb1 62%,#e6bf88 100%);border-top:6px solid var(--sky);border-bottom:6px solid var(--rust);overflow:hidden}
+.land i{position:absolute;display:block}
+.land .sun{left:72%;top:14%;width:11%;aspect-ratio:1;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 12px rgba(232,200,119,.28)}
+.land .mesa{left:4%;bottom:22%;width:26%;height:38%;background:#b8603f;clip-path:polygon(0 100%,12% 18%,88% 18%,100% 100%)}
+.land .mesa2{left:58%;bottom:22%;width:20%;height:30%;background:#a95536;clip-path:polygon(0 100%,15% 10%,80% 10%,100% 100%)}
+.land .ground{left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(90deg,#c99a63 0 22px,#c0915b 22px 44px)}
+.land .mill{left:38%;bottom:22%;width:1.2%;height:44%;background:var(--rule)}
+.land .blades{left:35.6%;bottom:58%;width:6%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--rule) 0 8deg,transparent 8deg 45deg,var(--rule) 45deg 53deg,transparent 53deg 90deg,var(--rule) 90deg 98deg,transparent 98deg 135deg,var(--rule) 135deg 143deg,transparent 143deg 180deg,var(--rule) 180deg 188deg,transparent 188deg 225deg,var(--rule) 225deg 233deg,transparent 233deg 270deg,var(--rule) 270deg 278deg,transparent 278deg 315deg,var(--rule) 315deg 323deg,transparent 323deg)}
+.land .well{left:42%;bottom:18%;width:6%;height:9%;background:#8f8376;border:2px solid var(--rule);border-radius:3px 3px 0 0}
+.land .fence{left:48%;right:20%;bottom:20%;height:6%;background:repeating-linear-gradient(90deg,var(--brown) 0 4px,transparent 4px 26px);border-top:2px solid var(--brown)}
+.land .rail{left:80%;right:0;bottom:12%;height:4px;background:var(--rule)}
+.land .ties{left:80%;right:0;bottom:10%;height:8px;background:repeating-linear-gradient(90deg,var(--brown) 0 5px,transparent 5px 16px)}
+.land .train{left:88%;bottom:15%;width:12%;height:9%;background:var(--iron);border:2px solid var(--rule);border-radius:6px 2px 2px 6px}
+.land .smoke{left:89%;bottom:26%;width:5%;aspect-ratio:1;border-radius:50%;background:rgba(250,243,226,.75);box-shadow:-18px -10px 0 2px rgba(250,243,226,.6),-36px -18px 0 4px rgba(250,243,226,.45)}
+@media (prefers-reduced-motion:no-preference){.land .blades{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--sheet);margin-bottom:2.4rem;border-bottom:4px solid var(--rust)}
+nav .bar{max-width:62rem;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4rem;padding:0 .5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+nav a{display:block;padding:.55rem .75rem;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1rem;text-decoration:none}
+nav a:hover{color:var(--gold2)}
+.play{display:inline-block;margin:.35rem 0;padding:.15rem .9rem;font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:.95rem;color:#d9cfbd;border:1px dashed #d9cfbd;white-space:nowrap;cursor:default}
+@media (max-width:640px){
+  nav .bar{flex-wrap:nowrap;padding:0 .4rem 0 0}
+  nav ul{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{padding:.5rem .55rem;font-size:.95rem;white-space:nowrap}
+  .play{flex-shrink:0;font-size:.85rem;padding:.1rem .5rem}
+}
+
+main{max-width:56rem;margin:0 auto 4rem;padding:0 1rem}
+.sheet{background:var(--sheet);border:1px solid var(--rule);box-shadow:5px 5px 0 var(--paper2),5px 5px 0 1px var(--rule);padding:2.2rem clamp(1.1rem,5vw,3rem);margin-bottom:2.2rem;scroll-margin-top:4rem;position:relative}
+.sheet::after{content:attr(data-form);position:absolute;right:.8rem;top:.5rem;font-family:"Nanum Gothic Coding",monospace;font-size:.75rem;color:var(--soft);letter-spacing:.08em}
+h2{font-size:1.9rem;line-height:1.25;margin:0 0 1.1rem;padding-bottom:.45rem;border-bottom:3px double var(--rule)}
+h2 small{font-family:"Nanum Gothic Coding",monospace;font-weight:400;font-size:1rem;color:var(--rust);margin-left:.6rem}
+h3{font-size:1.35rem;margin:0}
+h3 small,h4 small{font-family:"Gowun Batang",serif;font-weight:400;font-size:.85rem;color:var(--soft);margin-left:.3rem}
+@media (max-width:540px){h2 small{display:block;margin:.1rem 0 0}}
+.note{color:var(--soft);font-size:.95rem}
+.sub{margin:2rem 0 .6rem;color:var(--slate)}
+b.w{color:var(--rust)}
+
+.words{margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.words div{background:var(--paper);border:1px solid var(--rule);padding:.55rem .8rem}
+.words dt{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.08rem;color:var(--slate)}
+.words dd{margin:0;font-size:.93rem;line-height:1.65}
+@media (max-width:540px){.words{grid-template-columns:1fr}}
+
+.life{list-style:none;margin:0;padding:0}
+.life li{padding:.5rem 0 .5rem 1.4rem;position:relative;border-top:1px dashed #b9a582}
+.life li:first-child{border-top:0}
+.life li::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--sage)}
+.life b{color:var(--slate)}
+.day{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.day li{background:var(--paper);border:1px solid var(--rule);padding:.5rem .6rem;font-size:.92rem;line-height:1.55}
+.day b{display:block;font-family:"Nanum Myeongjo",serif;font-weight:800;color:var(--slate)}
+@media (max-width:640px){.day{grid-template-columns:repeat(2,1fr)}}
+.sum{margin:1rem 0;padding:.8rem 1rem;border-left:6px solid var(--rust);background:var(--paper);font-size:.98rem}
+.sum b{color:var(--rust)}
+
+.fac{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1rem 0}
+.fac>div{background:var(--paper);border:1px solid var(--rule);border-top:6px solid var(--c,var(--sage));padding:.8rem 1rem .9rem}
+.fac h4{margin:0;font-size:1.25rem}
+.fac .no{display:block;margin:.4rem 0 .3rem;font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:1rem;line-height:1.4;color:var(--c,var(--sage))}
+.fac dl{margin:.3rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.2rem;font-size:.93rem;line-height:1.65}
+.fac dt{font-weight:700;color:var(--soft)}
+.fac dd{margin:0}
+.c-rail{--c:var(--iron)}.c-ranch{--c:var(--ranch)}.c-office{--c:var(--slate)}.c-old{--c:var(--clay)}.c-spring{--c:var(--sage)}.c-dawn{--c:var(--dawn)}.c-cn{--c:var(--teal)}.c-home{--c:var(--brown)}.c-you{--c:var(--rust)}
+
+.places{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.place{background:var(--paper);border:1px solid var(--rule);border-top:6px solid var(--c,var(--sage));padding:.6rem .85rem .8rem}
+.place b{display:block;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.2rem}
+.place i{display:block;font-style:normal;font-size:.8rem;color:var(--soft);font-weight:700}
+.place span{display:block;font-size:.92rem;line-height:1.65;margin-top:.2rem}
+@media (max-width:520px){.places,.fac{grid-template-columns:1fr}}
+
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .2rem}
+.filter button{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:.98rem;padding:.25rem .85rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);box-shadow:2px 2px 0 var(--rule);cursor:pointer;min-height:44px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.faction{padding:.2rem 0;margin-top:2rem}
+.faction[hidden]{display:none}
+.faction>p{margin:.3rem 0 .9rem;font-size:.97rem}
+.faction h3{border-left:6px solid var(--c,var(--sage));padding-left:.6rem}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.person{background:var(--paper);border:1px solid var(--rule);display:grid;grid-template-columns:84px 1fr}
+.photo{background:repeating-linear-gradient(135deg,#e5d4b0 0 10px,#dbc8a1 10px 20px);border-right:1px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.photo span{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:3px double var(--c,var(--sage));border-radius:50%;color:var(--c,var(--sage));font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.45rem;background:var(--sheet)}
+.person .txt{padding:.6rem .8rem .8rem;min-width:0}
+.person b{display:block;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.25rem;line-height:1.3}
+.person small{display:block;color:var(--slate);font-weight:700;font-size:.82rem;line-height:1.5}
+.who{display:block;font-size:.92rem;line-height:1.65;margin-top:.3rem}
+.job{display:block;font-size:.9rem;line-height:1.65;margin-top:.25rem;color:var(--soft)}
+.job::before{content:"볼일 · ";color:var(--rust);font-weight:700}
+.say{display:block;font-weight:700;font-size:.9rem;line-height:1.6;margin-top:.45rem;padding-left:.55rem;border-left:3px solid var(--c,var(--sage))}
+@media (max-width:700px){.people{grid-template-columns:1fr}}
+
+.card{background:#fffdf5;border:1px solid var(--rule);padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0;font-family:"Nanum Gothic Coding",monospace;font-size:.95rem;line-height:1.8}
+.card h3{font-family:"Nanum Gothic Coding",monospace;font-size:1.05rem;text-align:center;margin-bottom:.8rem;border-bottom:2px solid var(--rule);padding-bottom:.4rem}
+.card dl{margin:0;display:grid;grid-template-columns:11em 1fr;row-gap:.3rem}
+.card dt{font-weight:700}
+.card dd{margin:0;border-bottom:1px solid var(--rule);color:var(--soft);min-height:1.6em}
+@media (max-width:540px){.card dl{grid-template-columns:1fr}}
+.first{border:1px solid var(--rule);background:var(--paper);padding:1rem 1.2rem;margin:1.2rem 0 0}
+.first p{margin:.3rem 0 0;font-size:.97rem}
+
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
+.stat{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c,var(--sage));padding:.8rem 1rem}
+.stat.wide{grid-column:1/-1}
+.stat h4{margin:0;font-size:1.2rem}
+.stat .what{margin:.3rem 0 .4rem;font-size:.97rem}
+.stat dl{margin:.3rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.2rem;font-size:.93rem;line-height:1.65}
+.stat dt{font-weight:700;color:var(--soft)}
+.stat dd{margin:0}
+@media (max-width:640px){.stats4{grid-template-columns:1fr}.stat dl,.fac dl{grid-template-columns:1fr;row-gap:0}.stat dd,.fac dd{margin-bottom:.35rem}}
+.cap{margin:1rem 0 0;font-weight:700;font-size:.93rem}
+.record{display:block;margin:.5rem 0 0;padding:.6rem .85rem;background:var(--ink);color:#efe6d3;border-left:5px solid var(--gold2);font-family:"Nanum Gothic Coding",monospace;font-size:.84rem;line-height:1.75;white-space:pre-wrap;overflow-x:auto}
+
+.bonds{list-style:none;margin:1rem 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.bonds li{flex:1 1 0;min-width:4.2rem;display:flex;flex-direction:column;align-items:center;padding:.55rem .2rem .45rem;background:var(--paper);border-top:3px solid var(--rust);box-shadow:2px 3px 0 rgba(43,36,31,.2)}
+.bonds .em{font-size:1.7rem;line-height:1.2}
+.bonds .nm{font-size:.86rem;margin-top:.2rem}
+
+.todo{list-style:none;margin:0;padding:0}
+.todo li{position:relative;padding:.55rem 0 .55rem 1.6rem;border-top:1px dashed #b9a582}
+.todo li:first-child{border-top:0}
+.todo li::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--rust)}
+.todo b{color:var(--slate)}
+.cmd{margin:.4rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:1rem;row-gap:.3rem;font-size:.95rem}
+.cmd dt{font-family:"Nanum Gothic Coding",monospace;font-weight:700;color:var(--slate)}
+.cmd dd{margin:0}
+
+.enter{text-align:center}
+.stamp{display:inline-block;margin-top:.6rem;padding:.4rem 1.6rem;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.4rem;color:var(--soft);border:3px double var(--soft);transform:rotate(-2deg);cursor:default}
+
+footer{max-width:56rem;margin:0 auto;padding:1rem 1rem 3rem;text-align:center;color:var(--soft);font-size:.92rem}
+footer .last{font-family:"Nanum Myeongjo",serif;font-weight:800;color:var(--ink);font-size:1.1rem}
+
+/* 입장: 전보 한 장 */
+.gate{position:fixed;inset:0;z-index:20;display:flex;padding:1rem;background:rgba(43,36,31,.92);overflow:auto;perspective:1200px}
+.gate[hidden]{display:none}
+.wire{width:100%;max-width:28rem;margin:auto;background:#f6ecd2;border:1px solid var(--rule);box-shadow:0 0 0 6px #3a312a,0 0 90px rgba(232,200,119,.18);padding:1.4rem 1.4rem 1.6rem;text-align:center;transform-origin:50% 0}
+.wire .top{display:flex;justify-content:space-between;margin:0;font-family:"Nanum Gothic Coding",monospace;font-size:.72rem;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:.2rem}
+.wire .name{margin:.4rem 0 .2rem;font-family:"Black Han Sans",sans-serif;font-size:clamp(1.6rem,7vw,2.2rem);letter-spacing:.4em;text-indent:.4em;border-bottom:4px double var(--rule);padding-bottom:.3rem}
+.wire .route{margin:.6rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.7rem;text-align:left;font-family:"Nanum Gothic Coding",monospace;font-size:.85rem;line-height:1.6}
+.wire .route dt{font-weight:700;color:var(--soft)}
+.wire .route dd{margin:0}
+.wire .body{margin:.8rem 0 0;padding:.7rem .6rem;border:1px dashed var(--rule);background:#fffaf0;font-family:"Nanum Gothic Coding",monospace;font-weight:700;font-size:1rem;line-height:1.8;text-align:left}
+.go{display:block;width:100%;margin-top:1.1rem;padding:.65rem;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.35rem;color:var(--sheet);background:var(--rust);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.go:hover{background:var(--ranch)}
+.go:disabled{opacity:.6;cursor:default}
+.fine{margin:1rem 0 0;color:var(--soft);font-size:.8rem}
+.gate.out .wire{transform:rotateX(78deg) scaleY(.2);opacity:0;transition:transform .7s ease-in,opacity .7s ease-in}
+body{text-align:justify}
+.note,#bonds p,.words dd,.day li,.fac dl,.place span,.stat dl,.stat .what,.person .txt,.truth,.greet,.card,.first p,.cmd{text-align:left}
+.fac .no{text-align:left}
+@media (max-width:540px){body{text-align:left}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+<div class="wire" id="wire">
+<p class="top"><span>국경 전신국</span><span>1일째</span><span>15:12 접수</span></p>
+<p class="name">전보</p>
+<dl class="route">
+<dt>발신</dt><dd>포크너 앤 브릭스 철도 본사</dd>
+<dt>수신</dt><dd>도스 포소스 아랫우물 주인 귀하</dd>
+</dl>
+<p class="body">선로보름뒤도착 STOP 기관차물필요 STOP 대리인오늘해질녘방문 STOP 값을부르시오 STOP</p>
+<button class="go" type="button" id="goBtn">우물가로 나가기</button>
+<p class="fine">이 안내는 지어낸 이야기를 소개합니다.</p>
+</div>
+</div>
+
+<header>
+<a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+<p class="mast"><span>두 쪽짜리 주간</span><b>도스 포소스 전령</b><span>선로 도착 D-15</span></p>
+<p class="extra">특보</p>
+<h1><span class="t1">철길이 닿는 국경 마을</span>이 우물은 안 팝니다</h1>
+<p class="one">마르지 않는 우물은 당신 것 하나뿐.</p>
+<p class="greet">가뭄 세 해째인 국경 마을 도스 포소스에 철도가 들어옵니다. 기관차는 물을 먹고, 이 근방에서 마르지 않는 물은 당신의 우물 하나뿐입니다. 철도회사는 값을 부르고, 목장주는 두 배를 부르고, 이웃들은 그 물이 원래 누구의 것이었는지 묻습니다.</p>
+<p class="ad"><small>찾습니다</small>흰 염소 한 마리(셋일 수도 있음). 보신 분은 인쇄소로.</p>
+<p class="truth">도스 포소스와 그 둘레의 공동체, 철도회사, 목장은 모두 지어낸 것입니다. 실제 나라, 부족, 회사, 사건과는 관계가 없습니다. 이 마을은 한 사람의 영웅을 기다리지 않습니다. 공동체마다 제 사정과 제 목소리가 있고, 당신은 그 곁에서 고릅니다. 그 시대의 차별은 이야기 속에 있었던 일로 다룰 뿐, 누구를 깎아내리려는 뜻은 없습니다.</p>
+<ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>5</b><span>공동체</span></li><li><b>5</b><span>상태 수치</span></li><li><b>10</b><span>엔딩</span></li></ul>
+<div class="land" aria-hidden="true"><i class="sun"></i><i class="mesa"></i><i class="mesa2"></i><i class="ground"></i><i class="fence"></i><i class="mill"></i><i class="blades"></i><i class="well"></i><i class="rail"></i><i class="ties"></i><i class="smoke"></i><i class="train"></i></div>
+</header>
+
+<nav aria-label="목차">
+<div class="bar">
+<ul>
+<li><a href="#world">세계</a></li>
+<li><a href="#lore">당신의 자리</a></li>
+<li><a href="#groups">다섯 공동체</a></li>
+<li><a href="#places">다니실 곳</a></li>
+<li><a href="#people">인물</a></li>
+<li><a href="#start">시작</a></li>
+<li><a href="#numbers">숫자</a></li>
+<li><a href="#bonds">관계</a></li>
+<li><a href="#play">할 수 있는 일</a></li>
+</ul>
+<span class="play" aria-disabled="true">크랙 공개 예정</span>
+</div>
+</nav>
+
+<main>
+
+<section class="sheet" id="world" data-form="1면 · 마을">
+<h2>두 우물의 마을 <small>국경 북쪽, 마른 땅 가운데</small></h2>
+<p>국경 북쪽 준주, 마른 땅 가운데 마을 도스 포소스가 있습니다. 스페인어로 '두 우물'이라는 뜻이고, 영어를 쓰는 사람들은 '투 웰스'라고 부릅니다. 마을 이름부터 사람마다 다르게 부르는 곳입니다.</p>
+<p>가뭄은 세 해째입니다. 그런데 <b class="w">보름 뒤 철도가 닿습니다.</b> 기관차는 물을 먹고, 언덕 아래에서 마르지 않는 물은 당신의 아랫우물 하나뿐입니다. 기차가 오면 땅값과 땅 주인이 바뀝니다. 마을의 공동체들은 그날까지 각자 무엇을 지킬지 고릅니다.</p>
+<dl class="words">
+<div><dt>아랫우물</dt><dd>당신의 우물. 풍차가 삐걱이며 도는 돌담 우물이고, 가뭄에도 아직 마르지 않았습니다.</dd></div>
+<div><dt>아세키아</dt><dd>옛 마을이 함께 판 물길. 물길 관리인이 순번을 정해 집집마다 물을 댑니다.</dd></div>
+<div><dt>급수탑</dt><dd>기관차에 물을 넣는 탑. 철도회사는 그 자리로 당신의 우물을 점찍었습니다.</dd></div>
+<div><dt>보름</dt><dd>15일째, 선로가 마을 어귀 협곡에 닿습니다. 기차가 마을에 서는지는 그 뒤의 일입니다.</dd></div>
+<div><dt>마른 목</dt><dd>마을 하나뿐인 살롱. 총은 카운터에 맡기고 들어가는 중립지입니다.</dd></div>
+<div><dt>찾습니다 난</dt><dd>신문 「도스 포소스 전령」의 뒷면. 달아난 염소, 잃어버린 모자, 남편의 의치. 마을의 엉뚱한 일감이 여기서 나옵니다.</dd></div>
+</dl>
+</section>
+
+<section class="sheet" id="lore" data-form="2면 · 해설">
+<h2>당신의 자리 <small>우물 딸린 작은 목장</small></h2>
+<ul class="life">
+<li>당신은 도스 포소스 가장자리, 우물 딸린 작은 목장의 주인입니다. 출신은 무엇이든 됩니다. 흑인 카우보이, 멕시코계 바케로, 중국계 철도 일꾼, 원주민 혼혈, 떠돌이 여자, 가난한 정착민. 누구로 시작하든 그 출신으로 살아갈 자리가 있고, 그 공동체에 아는 얼굴이 하나쯤 있습니다.</li>
+<li>우물을 어떻게 얻었는지도 당신이 정합니다. 샀을 수도, 물려받았을 수도, 개척 신청을 냈을 수도 있습니다.</li>
+<li>우물을 팔지, 빌려줄지, 지킬지는 당신이 고릅니다. 회사의 값도, 목장의 두 배도, 이웃의 물음도 다 당신 앞에 옵니다.</li>
+</ul>
+
+<h3 class="sub">우물 주인의 하루</h3>
+<ol class="day">
+<li><b>아침</b>소에게 물 먹이고 일감 고르기</li>
+<li><b>낮</b>물길, 장터, 공사 캠프, 목장</li>
+<li><b>저녁</b>「전령」이 오늘 일을 싣기</li>
+<li><b>밤</b>살롱 '마른 목'에서 한잔</li>
+</ol>
+<p class="note" style="margin-top:.8rem">일감은 응답마다 서너 개 들어옵니다. 고르지 않고 하고 싶은 일을 직접 적어도 됩니다. 큰일 하나가 끝나면 한두 턴쯤은 새 사건 없이 숨을 돌립니다.</p>
+
+<h3 class="sub">보름, 그리고 그 뒤</h3>
+<ul class="life">
+<li>1일째 해 질 녘, 철도회사의 대리인이 당신의 우물에 와서 값을 묻습니다. 신문 발행인이 그 뒤를 따라와 수첩을 폅니다.</li>
+<li>열흘 동안 마을의 얼굴들이 차례로 당신을 찾아옵니다. 물길 순번, 품삯 장부, 철조망 말뚝, 보안관 선거 공고.</li>
+<li>15일째 선로가 마을 어귀 협곡에 닿습니다. 그 뒤로 장날, 로데오, 청문회가 이어지고, 90턴쯤부터 우물과 마을의 앞날을 고를 때가 옵니다.</li>
+</ul>
+</section>
+
+<section class="sheet" id="groups" data-form="3면 · 마을 사람들">
+<h2>다섯 공동체와 바깥의 둘 <small>공동체마다 생각이 둘 이상</small></h2>
+<p>마을에는 다섯 공동체가 삽니다. 어느 공동체도 한목소리가 아닙니다. 공동체마다 팔자는 사람과 지키자는 사람이 있고, 저마다 까닭이 있습니다.</p>
+<div class="fac">
+<div class="c-old"><h4>옛 마을</h4><span class="no">"물 앞에서는 모두 같은 줄."</span><dl><dt>누구</dt><dd>국경이 옮겨지기 전부터 여기 살던 멕시코계 집들. 광장과 밭, 함께 판 물길이 있습니다</dd><dt>바라는 것</dt><dd>물길의 순번과 옛 땅. 옛 땅 문서는 새 법원에서 자꾸 '확인 안 됨'으로 밀립니다</dd><dt>안의 갈림</dt><dd>물이 먼저라는 물길 관리인과, 집안 빚을 갚으려 회사에 팔자는 젊은 상속자</dd><dt>당신에게</dt><dd>당신의 우물을 물 순번에 넣자고 합니다</dd></dl></div>
+<div class="c-spring"><h4>윗샘 사람들</h4><span class="no">"그 말은 열한 해 전 측량관도 했습니다."</span><dl><dt>누구</dt><dd>언덕의 옛 샘 곁에 흙벽돌 집을 짓고 사는 원주민 공동체(지어낸 공동체입니다). 마을 회의가 일을 정합니다</dd><dt>바라는 것</dt><dd>윗샘과 언덕의 경계. 경계석의 자리와 날짜를 기록해 두고 군청에 소송을 두 번 냈습니다</dd><dt>안의 갈림</dt><dd>경계를 지키자는 회의 대표와, 철도 인부들에게 말을 팔아 살길을 내자는 말 장수</dd><dt>당신에게</dt><dd>당신의 우물이 원래 누구의 물이었는지 묻습니다</dd></dl></div>
+<div class="c-dawn"><h4>새벽언덕</h4><span class="no">"그 서류는 액자에 걸 만합니까."</span><dl><dt>누구</dt><dd>노예제에서 풀려난 사람들이 서쪽으로 와 함께 밀밭을 일군 흑인 정착촌. 땅 문서를 액자에 걸어 둡니다</dd><dt>바라는 것</dt><dd>제 이름으로 된 땅</dd><dt>안의 갈림</dt><dd>철도가 오면 곡식과 신문이 팔린다고 반기는 쪽과, 땅값이 오르면 세금이 오른다고 걱정하는 맏어른</dd><dt>당신에게</dt><dd>땅을 지키는 이웃으로 봅니다. 신문은 당신의 모든 일을 기사로 씁니다</dd></dl></div>
+<div class="c-cn"><h4>중국계 사람들</h4><span class="no">"회사는 날짜를 세고, 저는 사람을 세요."</span><dl><dt>누구</dt><dd>선로를 놓는 인부 마흔과 그 반장, 이 마을에서 자란 사진관 주인, 국경 길을 오가는 노새 운송대</dd><dt>바라는 것</dt><dd>제값의 품삯과 이 마을에 남을 자리. 인부들은 같은 일에 덜 받습니다</dd><dt>안의 갈림</dt><dd>마을에 남겠다는 사진관, 기차가 늦기를 바라는 운송대, 마흔 명을 살려서 끝내려는 반장</dd><dt>당신에게</dt><dd>품삯 싸움의 증인으로, 협곡 길의 길동무로 부릅니다</dd></dl></div>
+<div class="c-home"><h4>정착민들</h4><span class="no">"말 길게 하지 마. 한 판 붙어."</span><dl><dt>누구</dt><dd>저당 잡힌 밭과 손님 없는 가게의 정착민들. 아일랜드계 과부, 이발사 겸 치과 겸 장의사, 살롱 주인</dd><dt>바라는 것</dt><dd>버틸 돈</dd><dt>안의 갈림</dt><dd>철도가 오면 살아난다는 쪽과 쫓겨난다는 쪽. 서로 다르게 셈합니다</dd><dt>당신에게</dt><dd>같이 팔면 값이 오른다고 꾀거나, 살롱을 중립지로 내줍니다</dd></dl></div>
+<div class="c-rail"><h4>포크너 앤 브릭스 철도 <small>바깥</small></h4><span class="no">"이건 위기가 아니라 기회입니다."</span><dl><dt>누구</dt><dd>선로를 국경까지 놓는 철도회사. 토지 대리인과 회사가 부른 해결사가 마을에 와 있습니다</dd><dt>바라는 것</dt><dd>급수탑 자리와 물</dd><dt>당신에게</dt><dd>우물을 사거나 빌리려 합니다. 값을 올리다 안 되면 서류로, 그다음엔 해결사로</dd></dl></div>
+<div class="c-ranch"><h4>링바 목장 <small>바깥</small></h4><span class="no">"내 땅에서는 물도 내 거야."</span><dl><dt>누구</dt><dd>소 떼가 가장 큰 목장. 공유지의 물가에 철조망을 칩니다</dd><dt>바라는 것</dt><dd>당신의 땅을 회사보다 먼저 사서 비싸게 넘기는 것. 가뭄 셋째 해라 목장도 물이 급합니다</dd><dt>당신에게</dt><dd>사거나 겁줘 내쫓으려 합니다. 손을 잡자는 말도 합니다</dd></dl></div>
+<div class="c-office"><h4>토지 사무소와 보안관</h4><span class="no">"멈추시오, 악당! …아, 에우헤니아 씨였군요. 죄송합니다."</span><dl><dt>누구</dt><dd>땅 문서와 우편과 전신이 지나는 토지 사무소 겸 우체국, 그리고 하나 남은 보안관 대리</dd><dt>사정</dt><dd>보안관이 그만두어 자리가 비었습니다. 선거가 있습니다</dd><dt>당신에게</dt><dd>전보를 건네고, 선거 공고를 붙입니다</dd></dl></div>
+</div>
+<h3 class="sub">서로의 사이</h3>
+<ul class="life">
+<li><b>옛 마을과 윗샘</b> 물길을 함께 판 오랜 이웃이지만, 땅의 경계로 몇 대를 다퉜습니다.</li>
+<li><b>새벽언덕과 옛 마을</b> 장날마다 만나는 사이입니다.</li>
+<li><b>중국계 인부와 정착민</b> 살롱에서 서로 일자리를 빼앗는다고 다투곤 합니다. 그 다툼을 부추기는 쪽이 따로 있습니다.</li>
+<li><b>링바 목장과 모두</b> 목장은 모두의 물가에 철조망을 칩니다.</li>
+<li><b>회사와 모두</b> 회사는 모두에게 '기회'를 팝니다.</li>
+</ul>
+</section>
+
+<section class="sheet" id="places" data-form="4면 · 마을 안내">
+<h2>다니실 곳 <small>우물가에서 협곡까지</small></h2>
+<ul class="places">
+<li class="place c-you"><b>당신의 목장과 아랫우물</b><i>1일째부터</i><span>풍차와 돌담 우물, 작은 집과 마구간. 모든 제안이 이 우물가로 옵니다.</span></li>
+<li class="place c-old"><b>도스 포소스 광장</b><i>옛 마을 · 1일째부터</i><span>노새 운송대가 짐을 부리는 곳. 장날이면 다섯 공동체가 다 모입니다.</span></li>
+<li class="place c-home"><b>살롱 '마른 목'</b><i>중립지 · 2일째부터</i><span>총은 카운터에. 싸움이 나면 양쪽 다 지독하게 쓴 수제 음료를 한 잔씩 마셔야 합니다.</span></li>
+<li class="place c-dawn"><b>신문사·사진관 거리</b><i>인쇄소 1일째 · 사진관 8일째</i><span>「도스 포소스 전령」의 인쇄소와 사진관이 마주 봅니다. 한쪽은 받아 적고 한쪽은 찍습니다.</span></li>
+<li class="place c-old"><b>아세키아 물길과 옛 마을의 밭</b><i>옛 마을 · 3일째부터</i><span>순번대로 물을 대는 물길. 삽이 의사봉 노릇을 합니다.</span></li>
+<li class="place c-cn"><b>철도 공사 캠프</b><i>선로 끝 · 4일째부터</i><span>인부들의 천막과 폭약 창고, 측량 말뚝. 무엇을 하든 먼저 "다들 귀 막았어요?"</span></li>
+<li class="place c-ranch"><b>링바 목장 본채</b><i>목장 · 5일째부터</i><span>철조망과 큰 소 떼, 흰 2층 집.</span></li>
+<li class="place c-dawn"><b>새벽언덕 정착촌</b><i>새벽언덕 · 6일째부터</i><span>언덕 위 밀밭과 집들, 액자 속 땅 문서. 춤판마다 피들 소리가 납니다.</span></li>
+<li class="place c-spring"><b>윗샘 마을</b><i>윗샘 · 7일째부터</i><span>언덕의 흙벽돌 집과 옛 샘, 말 우리.</span></li>
+<li class="place c-office"><b>토지 사무소 겸 우체국</b><i>군청 · 8일째부터</i><span>땅 문서와 우편과 전신. 마을의 모든 소식이 이 창구를 지납니다.</span></li>
+<li class="place c-cn"><b>메사 협곡 길</b><i>국경 길 · 10일째부터</i><span>선로가 지날 협곡이자 역마차 길, 국경으로 가는 길. 노새 스무 마리가 다닙니다.</span></li>
+<li class="place c-rail"><b>급수탑 자리</b><i>역 예정지 · 90턴쯤부터</i><span>말뚝과 빈 땅. 기차가 선다면 여기입니다.</span></li>
+</ul>
+<p class="note" style="margin-top:1rem">장소마다 처음 열리는 날이 있습니다. 장소 그림은 준비 중입니다.</p>
+</section>
+
+<section class="sheet" id="people" data-form="5면 · 인물">
+<h2>스무 명 <small>모두 당신에게 볼일이 있습니다</small></h2>
+<p>스무 명에게는 저마다 당신을 먼저 찾아올 볼일이 하나씩 있습니다. 열흘 동안 하루에 둘쯤, 차례로 우물가에 나타납니다. 당신이 먼저 찾아가도 됩니다. 등장인물은 전원 성인이고, 누구와든 마음이 오갈 수 있습니다.</p>
+<div class="filter" role="group" aria-label="공동체 거르기"><button type="button" data-f="all" aria-pressed="true">전부</button><button type="button" data-f="old" aria-pressed="false">옛 마을</button><button type="button" data-f="spring" aria-pressed="false">윗샘</button><button type="button" data-f="dawn" aria-pressed="false">새벽언덕</button><button type="button" data-f="cn" aria-pressed="false">중국계</button><button type="button" data-f="home" aria-pressed="false">정착민</button><button type="button" data-f="out" aria-pressed="false">바깥과 군청</button></div>
+
+<div class="faction c-old" data-f="old">
+<h3>옛 마을 <small>셋</small></h3>
+<p>물길과 옛 땅을 지켜 온 집들. 셋이 다 다른 곳에서 일합니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>마</span></div><div class="txt"><b>마르가리타 오르티스</b><small>여 · 44 · 아세키아 물길 관리인</small><span class="who">물 순번으로 모든 다툼을 가릅니다. 결정하면 삽을 땅에 꽂습니다. 물 앞에서는 신부도 목장주도 같은 줄입니다.</span><span class="job">당신의 우물을 물 순번에 넣자고 찾아옵니다.</span><span class="say">"땅은 팔 수 있지. 물은 못 팔아. 알아들어?"</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>토</span></div><div class="txt"><b>토마스 베가</b><small>남 · 29 · 옛 땅 문서 가문의 상속자</small><span class="who">빚 때문에 도시 법학교를 그만두고 돌아왔습니다. 먼지 바람 속에서도 도시 양복을 입고, 반쯤 배운 법률 문구를 조금씩 틀리게 씁니다.</span><span class="job">회사에 같이 팔면 값을 더 받는다며 당신을 꿉니다.</span><span class="say">"팔자는 게 아니라 '자산의 유동화'예요."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>호</span></div><div class="txt"><b>호아킨 루나</b><small>남 · 36 · 링바 목장 바케로 반장</small><span class="who">철조망 치는 목장주 밑에서 제 바케로 열 명을 먹이려 일합니다. 대답은 한두 마디이고, 나머지는 올가미가 합니다.</span><span class="job">시킨 일이라며 당신의 땅 가장자리에 철조망 말뚝을 박으러 옵니다.</span><span class="say">"주인은 그렇게 말해. 난 안 그래."</span></div></li>
+</ul>
+</div>
+
+<div class="faction c-spring" data-f="spring">
+<h3>윗샘 사람들 <small>셋</small></h3>
+<p>언덕의 샘과 경계를 지키는 사람들. 한 사람은 회사의 측량대에서 일합니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>에</span></div><div class="txt"><b>에우헤니아 몬토야</b><small>여 · 46 · 윗샘 마을 회의의 대표</small><span class="who">서두르지 않고 지지 않습니다. 경계석의 자리와 날짜를 다 외워, 겁주는 말에는 같은 말을 했던 사람의 이름과 해로 답합니다.</span><span class="job">당신의 우물이 원래 누구의 물이었는지 물으러 옵니다.</span><span class="say">"앉으십시오. 물 이야기는 서서 하지 않습니다."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>라</span></div><div class="txt"><b>라파엘 오테로</b><small>남 · 24 · 말 장수</small><span class="who">밝고 넉살 좋은 말 장수. 말이 고개를 돌리는 쪽을 보고 남의 연애를 점칩니다. 철도 인부들에게 말을 팔고 싶어 합니다.</span><span class="job">당신의 말을 보더니 '이 말에 어울리는 짝이 있다'며 중매를 들고 옵니다.</span><span class="say">"봐 봐, 내 말이 저쪽으로 고개를 돌렸지? 둘이 잘 될 거야."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>엘</span></div><div class="txt"><b>엘라 리스고</b><small>여 · 27 · 철도회사 측량 보조 겸 통역</small><span class="who">윗샘 어머니와 측량사 아버지에게서 났습니다. 숫자와 거리를 믿고, 누구의 지도든 고칩니다. 윗샘에서는 회사 사람, 회사에서는 윗샘 사람이라 불립니다.</span><span class="job">측량 말뚝을 박으러 당신의 땅에 들어옵니다.</span><span class="say">"제 편이 어디냐고요? 지도엔 그런 칸이 없어요."</span></div></li>
+</ul>
+</div>
+
+<div class="faction c-dawn" data-f="dawn">
+<h3>새벽언덕 <small>셋</small></h3>
+<p>함께 일군 밀밭의 마을. 철도를 두고 맏어른과 젊은 사람들의 셈이 갈립니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>델</span></div><div class="txt"><b>델리아 브룩스</b><small>여 · 26 · 「도스 포소스 전령」 발행인 겸 식자공</small><span class="who">두 쪽짜리 주간지를 혼자 냅니다. 궁금한 것을 못 참고, 무슨 일이든 듣자마자 기삿거리를 봅니다. 남의 말을 고쳐 싣지는 않습니다.</span><span class="job">첫날 대리인을 따라 당신의 우물에 와서 '우물 주인, 회사의 제안을 받다'를 쓰려 합니다.</span><span class="say">"잠깐만요, 방금 그 말 다시 해 주세요. 이거 기사 돼요."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>이</span></div><div class="txt"><b>이노크 그리어</b><small>남 · 52 · 새벽언덕 맏어른, 밀 농사꾼, 피들 연주자</small><span class="who">춤판마다 피들을 켜고, 박자를 못 맞추는 사람은 약속도 못 지킨다고 믿습니다. 액자에 건 땅 문서를 날마다 닦습니다.</span><span class="job">철도가 오면 오를 세금 이야기를 하러 당신을 부릅니다.</span><span class="say">"앉으십시오. 한 곡 듣고 이야기합시다."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>사</span></div><div class="txt"><b>사일러스 문</b><small>남 · 27 · 말 조련사, 로데오 기수</small><span class="who">링바 목장에서 쫓겨났고, 로데오 상금을 노립니다. 허풍은 크고 실력은 진짜입니다. 사람 앞에선 크게, 말 앞에선 작게 말합니다.</span><span class="job">당신의 말을 길들여 줄 테니 로데오에 나가게 해 달라며 따라붙습니다.</span><span class="say">"쫓겨난 게 아니라, 내가 목장을 놓아준 거야."</span></div></li>
+</ul>
+</div>
+
+<div class="faction c-cn" data-f="cn">
+<h3>중국계 사람들 <small>셋</small></h3>
+<p>선로와 사진관과 국경 길. 기차를 두고 셋의 바람이 다 다릅니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>라</span></div><div class="txt"><b>라우 칭</b><small>남 · 33 · 선로 폭파 기술자, 인부 마흔의 반장</small><span class="who">폭약을 다루는 손은 누구보다 침착하고, 그래서 늘 걱정합니다. 무엇을 하든 먼저 "다들 귀 막았어요?"를 묻습니다. 병마개를 딸 때도요.</span><span class="job">품삯 장부를 들고 마을 사람이 보는 앞에서 회사와 셈하자며 당신을 증인으로 부릅니다.</span><span class="say">"회사는 날짜를 세고, 저는 사람을 세요."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>메</span></div><div class="txt"><b>추 메이링</b><small>여 · 24 · 사진관 주인</small><span class="who">이 마을에서 자랐고, 아버지에게 사진관을 물려받았습니다. 긴 노출 때문에 위기 한가운데서도 사진부터 생각합니다. 마을 사람 모두를 찍어 왔습니다.</span><span class="job">'마을 모두의 사진'에 당신만 빠졌다며 찍으러 옵니다.</span><span class="say">"움직이지 마세요, 유령 돼요. …네, 이제 쏘셔도 돼요."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>시</span></div><div class="txt"><b>탐 시우잉</b><small>여 · 39 · 노새 운송대 주인</small><span class="who">노새 스물로 국경 길을 오가며 짐을 나릅니다. 셈이 빠르고 욕을 잘하는데, 욕은 노새 이름으로 합니다. 기차가 오면 일감이 끊겨 기차가 늦기를 바랍니다.</span><span class="job">협곡 길에서 회사 짐마차를 '실수로' 막아 놓고 같이 모른 척하자고 합니다.</span><span class="say">"기차? 그 쇳덩이가 노새보다 빨라? 빠르겠지. 그래서 싫어."</span></div></li>
+</ul>
+</div>
+
+<div class="faction c-home" data-f="home">
+<h3>정착민들 <small>셋</small></h3>
+<p>저당과 외상으로 버티는 사람들. 살롱과 이발소와 밭.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>루</span></div><div class="txt"><b>루이자 크로스</b><small>여 · 48 · 살롱 '마른 목' 주인</small><span class="who">스무 해 역마차를 몰았습니다. 크게 웃고 크게 화냅니다. 살롱 안의 규칙은 누구에게나 같고, 사람을 그 사람의 말로 부릅니다("밤색 말 주인").</span><span class="job">살롱에서 회사 사람과 목장 사람이 붙자 당신을 중재자로 끌어들입니다.</span><span class="say">"총은 여기 두고 가. 밤색 말 주인, 너도."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>모</span></div><div class="txt"><b>모린 오헤어</b><small>여 · 35 · 회사 저당이 잡힌 밭의 정착민</small><span class="who">화끈하고 지지 않습니다. 살롱에서 철도 인부들과 팔씨름을 해 저당 이자를 법니다. 진 적이 없습니다. 버틸 힘이 바닥나 밭을 팔자고 합니다.</span><span class="job">같이 팔면 값이 오른다며 당신을 끌어들입니다.</span><span class="say">"말 길게 하지 마. 한 판 붙어. 지면 들어 줄게."</span></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>와</span></div><div class="txt"><b>와일리 펨버턴</b><small>남 · 41 · 이발사 겸 치과의사 겸 장의사</small><span class="who">한 가게에서 셋을 합니다. 수다스럽고 다정하고, 인사 대신 관 치수를 잽니다. 정작 피에 약해 이를 뽑다 먼저 주저앉습니다.</span><span class="job">당신의 우물이 '관을 짤 나무값'보다 비싸지냐며 소문을 확인하러 옵니다.</span><span class="say">"어깨 넓으시네요. 넉넉한 걸로 해 둘게요. 아, 이발요? 이발도 해요."</span></div></li>
+</ul>
+</div>
+
+<div class="faction c-rail" data-f="out">
+<h3>바깥과 군청 <small>여섯</small></h3>
+<p>철도회사, 링바 목장, 토지 사무소와 보안관. 악당으로만 있는 사람은 없습니다. 다들 제 나름의 두려움이 있습니다.</p>
+<ul class="people">
+<li class="person c-rail"><div class="photo" aria-hidden="true"><span>줄</span></div><div class="txt"><b>줄리어스 핀치</b><small>남 · 38 · 포크너 앤 브릭스 철도 토지 대리인</small><span class="who">진보를 진짜로 믿는 낙천가. 모든 것을 '기회'라 부르고, 오페라 극장이 선 미래 마을 그림을 나눠 줍니다. 거절당하면 다음 날 더 좋은 그림을 들고 옵니다.</span><span class="job">첫날 당신의 우물에 와서 값을 묻습니다.</span><span class="say">"값이 마음에 안 드시면, 마음에 드실 때까지 오겠습니다."</span></div></li>
+<li class="person c-rail"><div class="photo" aria-hidden="true"><span>베</span></div><div class="txt"><b>베아트리스 홀트</b><small>여 · 33 · 회사가 부른 해결사</small><span class="who">표정이 없고 예의 바릅니다. 박하사탕을 물고, 계약서 문구를 소리 내 읽은 뒤에야 겁을 줍니다. 먼저 총을 뽑지 않고, 계약에 없는 일은 하지 않습니다.</span><span class="job">계약서를 들고 당신의 우물에 와 '설득' 단계를 읽습니다.</span><span class="say">"사탕 드시겠습니까. 박하입니다."</span></div></li>
+<li class="person c-ranch"><div class="photo" aria-hidden="true"><span>에</span></div><div class="txt"><b>에버렛 홀링스워스</b><small>남 · 52 · 링바 목장주</small><span class="who">가난하게 소를 몰던 소년에서 큰손이 되었습니다. 다시는 가난하지 않으려고 무엇이든 삽니다. 공유지에 철조망을 칩니다.</span><span class="job">당신의 땅을 회사보다 먼저 사겠다며 값을 두 배로 부릅니다.</span><span class="say">"내 땅에서는 물도 내 거야. 값은 말해 봐."</span></div></li>
+<li class="person c-office"><div class="photo" aria-hidden="true"><span>마</span></div><div class="txt"><b>마사 크레인</b><small>여 · 47 · 토지 사무소 서기 겸 우체국장, 전신수</small><span class="who">연애 소설을 좋아하고, 남의 전보를 몰래 다 읽습니다. 소문은 반만 말하고 '어머'로 덮습니다. 겁이 많습니다.</span><span class="job">당신에게 온 이상한 전보를 반만 흘리며 건넵니다.</span><span class="say">"어머, 회사에서 전보가… 아니, 제가 무슨 말을. 도장 찍어 드릴게요."</span></div></li>
+<li class="person c-office"><div class="photo" aria-hidden="true"><span>닐</span></div><div class="txt"><b>닐스 베리</b><small>남 · 25 · 하나 남은 보안관 대리</small><span class="who">싸구려 서부 소설을 품고 다니며 제가 주인공이 될 날을 기다립니다. 막상 일이 터지면 마을 사람들이 먼저 해결해 놓아 늘 한발 늦습니다. 그래도 매번 배웁니다.</span><span class="job">살롱에 보안관 선거 공고를 붙이러 옵니다.</span><span class="say">"소설에선 이쯤에서 결투를 하는데요."</span></div></li>
+</ul>
+</div>
+</section>
+
+<section class="sheet" id="start" data-form="6면 · 우물가">
+<h2>시작 <small>우물 주인 양식</small></h2>
+<p>시작은 하나, 해 질 녘의 아랫우물입니다. 신문 발행인이 수첩을 펼쳐 내밉니다. 한 번에 채워 보내면 적은 대로 당신이 정해집니다. 빈칸은 되묻지 않고 '미기재'로 둡니다. 출신에 따라 쓸모 하나와 꼬리표 하나가 붙습니다.</p>
+<div class="card" aria-label="우물 주인 양식 보기">
+<h3>우물 주인 (한 번에 적어 주세요)</h3>
+<dl>
+<dt>나이 / 성별</dt><dd>이름은 대화 프로필대로</dd>
+<dt>출신</dt><dd>흑인 카우보이, 멕시코계 바케로, 중국계 철도 일꾼, 원주민 혼혈, 떠돌이 여자…</dd>
+<dt>우물을 얻은 길</dt><dd>샀다, 물려받았다, 개척 신청…</dd>
+<dt>가진 것</dt><dd>말, 연장, 달러 몇…</dd>
+<dt>기술</dt><dd></dd>
+</dl>
+</div>
+<div class="first">
+<h3>첫 장면</h3>
+<p>1일째 17시 40분, 해 질 녘. 풍차가 삐걱이며 도는 우물가에 마차 한 대가 섭니다. 겨자색 양복에 갈색 볼러 모자를 쓴 철도회사의 토지 대리인 줄리어스 핀치가 미래 마을의 그림이 그려진 팸플릿을 내밀고, 그 뒤로 검은 인쇄공 앞치마의 델리아 브룩스가 수첩을 들고 따라 내립니다. 첫 질문은 이렇습니다. "얼마면 되겠습니까?"</p>
+</div>
+</section>
+
+<section class="sheet" id="numbers" data-form="7면 · 시세">
+<h2>상태창의 숫자 다섯 <small>그리고 마을의 소식 한 줄</small></h2>
+<p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 다섯 개가 적힙니다. 숫자는 이 줄에서만 셉니다. 이야기만 나누거나 걷거나 말로만 약속해서는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다. 인물들은 숫자를 입에 올리지 않고, 마을의 눈치와 태도로 보여 줍니다.</p>
+<p>상태창 맨 위에는 며칠째인지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다. 가로줄 위는 그 턴의 일이고, 아래는 오래 남는 기록입니다.</p>
+<div class="stats4">
+<div class="stat c-dawn"><h4>달러</h4><p class="what">가진 돈. 우물 값과 계약금은 적힌 만큼 오갑니다.</p><dl><dt>들어옴</dt><dd>소를 팖, 일감 사례, 자리에 따른 월급</dd><dt>나감</dt><dd>끼니와 술, 사료와 연장, 소를 삼</dd></dl></div>
+<div class="stat c-ranch"><h4>소</h4><p class="what">목장의 소, 마리 수. 물이 모자라면 날마다 줄어듭니다.</p><dl><dt>늘어남</dt><dd>사거나 받음</dd><dt>줄어듦</dt><dd>팖, 우물이 낮아 목마름</dd></dl></div>
+<div class="stat c-office"><h4>물</h4><p class="what">아랫우물의 수위(0~100). 가뭄이라 날마다 조금씩 낮아지고, 비 온 날은 오릅니다.</p><dl><dt>오름</dt><dd>비 온 날</dd><dt>내림</dt><dd>날이 바뀜, 남에게 물을 대 줌, 시험 펌프</dd></dl></div>
+<div class="stat c-spring"><h4>믿음</h4><p class="what">마을의 공동체들이 당신을 믿는 정도(0~100). 높을수록 회의에 불리고, 장날에 자리가 생기고, 대표 자리를 권받습니다.</p><dl><dt>오름</dt><dd>약속을 지킴, 증언, 손해를 보고도 공동체를 도움</dd><dt>내림</dt><dd>약속을 깸, 몰래 팖, 차별, 폭력</dd></dl></div>
+<div class="stat c-old"><h4>기운</h4><p class="what">몸의 힘(0~100). 낮으면 결투가 불리해집니다.</p><dl><dt>오름</dt><dd>끼니, 쉼, 하룻밤 잠, 치료</dd><dt>내림</dt><dd>싸움, 밤샘, 먼 길, 큰 부상</dd></dl></div>
+<div class="stat c-rail"><h4>숫자 말고 적히는 것</h4><dl><dt>곁</dt><dd>함께 있는 사람과 그 한마디</dd><dt>전신</dt><dd>방금 일을 전보문 한 줄로</dd><dt>일감</dt><dd>다음에 고를 수 있는 일</dd><dt>신분 · 소지 · 몸</dt><dd>양식에 적은 당신, 가진 물건, 지금 몸 상태</dd><dt>이정표</dt><dd>지나온 큰일</dd></dl></div>
+</div>
+<p class="cap">상태창 보기 (첫 장면)</p>
+<code class="record">[1일째｜0턴｜17:40｜아랫우물]
+[곁]: 줄리어스 '이건 기회입니다'｜델리아 '이거 기사 돼요'
+[전신]: 철도회사 우물 값 물음 답 미정
+[일감]: ① 값 듣기 ② 쫓아 보내기 ③ 마을에 묻기
+━
+[신분]: (양식 작성 전)
+[소지]: (양식 작성 전)
+[몸]: 멀쩡
+[스탯]: 달러 40｜소 12｜물 80｜믿음 20｜기운 80
+[인연]: 줄리어스🙂｜델리아🤔
+[이정표]: 없음</code>
+</section>
+
+<section class="sheet" id="bonds" data-form="8면 · 동정">
+<h2>관계의 변화 <small>물로는 살 수 없는 것</small></h2>
+<p>상태창의 '[인연]' 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 당신을 어떻게 생각하는지입니다. 처음엔 사람마다 다른 칸에서 시작해, 큰일을 함께 겪을 때 한 칸씩 달라집니다. 하루에 한 칸까지이고, 말이나 선물이나 달러로는 오르지 않습니다.</p>
+<ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
+<p class="note">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다. 그 사람만의 일을 당신이 해 주면 붙고, 한 번 붙으면 떨어지지 않습니다.</p>
+<code class="record">[인연]: 줄리어스🙂｜델리아🤔｜마르가리타🤝🗝️</code>
+</section>
+
+<section class="sheet" id="play" data-form="9면 · 생활">
+<h2>할 수 있는 일 <small>우물은 하나, 길은 여럿</small></h2>
+<ul class="todo">
+<li><b>우물</b> 팔지, 빌려줄지, 지킬지 고릅니다. 회사의 값, 목장의 두 배, 이웃의 물음이 다 우물가로 옵니다.</li>
+<li><b>물길 회의</b> 옛 마을의 물 순번에 당신의 우물을 넣을지, 공동체들과 어떻게 물을 나눌지 정합니다.</li>
+<li><b>마을의 날들</b> 장날, 로데오, 청문회, 그리고 비어 있는 보안관 자리의 선거.</li>
+<li><b>찾습니다 난</b> 신문 뒷면의 엉뚱한 일감. 달아난 염소, 잃어버린 모자, 남편의 의치.</li>
+<li><b>살롱</b> '마른 목'에서 밤을 보냅니다. 허풍, 팔씨름, 피들 한 곡, 그리고 지독한 수제 음료.</li>
+<li><b>사람</b> 스무 명에게는 저마다 당신에게 가져올 일이 있고, 숨겨 둔 얼굴이 있습니다. <a href="#bonds">관계 보기</a></li>
+</ul>
+<h3 class="sub">엔딩</h3>
+<p>엔딩은 열 가지이고, 모두 전보 한 줄로 끝납니다. 실패 엔딩은 언제든, 나머지는 100턴쯤부터 열립니다. 조건은 직접 찾아 주세요.</p>
+<h3 class="sub">단축어</h3>
+<dl class="cmd">
+<dt>/요약</dt><dd>지금까지의 일과 현재 상황 정리</dd>
+<dt>/사칭교정</dt><dd>AI가 내 대사나 행동을 대신 썼을 때</dd>
+<dt>/마을점검</dt><dd>공동체와 회사·목장의 태도를 한눈에</dd>
+<dt>/살롱</dt><dd>살롱 '마른 목'에서 밤 보내기</dd>
+<dt>/한걸음</dt><dd>전개가 너무 빠르거나 다들 너무 순할 때</dd>
+<dt>/쉬어가기</dt><dd>사건 없이 한숨 돌리는 장면</dd>
+</dl>
+<h3 class="sub">추천 설정</h3>
+<ul class="life">
+<li>울트라챗 1.0, 최대 출력량은 3배를 권장합니다. 상태창이 잘리면 더 올려 주세요.</li>
+<li>답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
+<li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+<li>대사는 "큰따옴표", 행동은 *별표*로 적어 주세요.</li>
+<li>로맨스는 원하실 때만 진전됩니다.</li>
+</ul>
+</section>
+
+<section class="sheet enter" data-form="마지막 면">
+<h2>입장</h2>
+<p>크랙에서 곧 공개합니다. 공개하면 이 단추가 열립니다.</p>
+<span class="stamp" aria-disabled="true">공개 예정</span>
+</section>
+
+</main>
+
+<footer>
+<p class="last">땅은 팔 수 있어도, 물은 못 판다.</p>
+<p>가상의 이야기입니다. 실제 나라, 부족, 회사, 사건과는 관계없습니다. 등장인물은 전원 성인입니다. 제작 QuinnlyIRL.</p>
+<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+</footer>
+
+<script>
+(function(){
+var gate=document.getElementById('gate'),go=document.getElementById('goBtn');
+var behind=document.querySelectorAll('header,nav,main,footer');
+function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
+var saved=null;try{saved=sessionStorage.getItem('twowells-in');}catch(e){}
+if(saved===null){lock(true);go.focus();}
+go.addEventListener('click',function(){
+try{sessionStorage.setItem('twowells-in','1');}catch(e){}
+go.disabled=true;gate.classList.add('out');
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(function(){lock(false);},still?350:750);
+});
+var btns=document.querySelectorAll('.filter button'),groups=document.querySelectorAll('.faction');
+for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+var f=this.getAttribute('data-f');
+for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===this?'true':'false');}
+for(var k=0;k<groups.length;k++){groups[k].hidden=!(f==='all'||groups[k].getAttribute('data-f')===f);}
+});}
+})();
+</script>
+</body>
+</html>
